@@ -47,4 +47,22 @@ This project will result in an app that will allow people to enter in sampled en
 ### Next Steps
 - find a downloadable dataset, only water samples, atleast 150+ for a second prototype (hopefully 500+ or 1000+ for the final model), clean that data, and make the second prototype 
 
-
+## More Dataset Searching 11/28/26
+- Got a Glamr abundance dataset
+- the environmental dataset was successfully cleaned
+- However when I went to download the taxa abundance on it failed to download multiple times
+- So Instead I tried to download it through NCBI’s public AWS database by matching the project number from the GLAMR website to the one on NCBI
+-  through Google Colab it said i needed 225 GB of data to scan and download it so I decided not to do that
+- I was able to successfully export these 181682 taxonomy records through Google BigQuery (wow that’s a lot)
+- FINALLY after all of this, was able to import the dataset into google colab
+- Lastly identified the relevant taxonomy columns by investigating NCBI’s taxonomic hierarchy for filtering out genera
+### Next Steps
+- remove non bacterial genera
+- check for duplicate records (skimmed through it there is a LOT)
+- calculate and check relative abundances
+- change the dataset into a readable format for machine learning (it’s a mess right now)
+- and finally evaluate the data quality before finally being able to do the random forest model
+### Overall Challenge
+- I felt like I was doing a goose chase today because almost everything that could have gone wrong went wrong
+- I tried 3-4(?) different downloading methods and finally the fourth one works
+- glad I learned from the experience though and it felt so satisfying when it finally worked out!
