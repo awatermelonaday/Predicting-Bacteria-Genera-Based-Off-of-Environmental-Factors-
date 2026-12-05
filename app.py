@@ -7,21 +7,6 @@ import pandas as pd
 import numpy as np
 import joblib
 import plotly.express as px
-[theme]
-base = "dark"
-primaryColor = "#B5D65C"
-backgroundColor = "#35451B"
-secondaryBackgroundColor = "#465925"
-textColor = "#D4E8A0"
-font = "sans serif"
-st.markdown("""
-<style>
-html, body, .stApp, p, h1, h2, h3, h4, h5, h6,
-label, button, input, textarea, [data-testid="stMarkdownContainer"] {
-    font-family: "Comic Sans MS", "Comic Sans", cursive !important;
-}
-</style>
-""", unsafe_allow_html=True)
 # Graph Color Palette
 Colors = [
     "#A3C94B",
