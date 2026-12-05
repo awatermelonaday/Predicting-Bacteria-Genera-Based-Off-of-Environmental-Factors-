@@ -30,6 +30,6 @@ if st.button("Click to Predict Bacterial Abundance"):
 
 ## Interactive Graphs Section
 import plotly.express as px
-st.header("Predicted Bacterial Composition")
+st.header("Predicted Bacterial Composition Graphs")
 fig = px.bar(results,x="Genus",y="Relative Abundance (%)",color="Genus")
-dcst.plotly_chart(fig)
+st.plotly_chart(fig)
