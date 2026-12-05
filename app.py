@@ -19,3 +19,10 @@ values = []
 for feature in features:
     value = st.number_input(feature, value=float(ranges.loc["median", feature]))
     values.append(value)
+
+if st.button("Click to Predict Bacterial Abundance")
+    sample = pd.DataFrame([values], columns=features)
+    prediction = pd.DataFrame([values], columns=features)
+    results = pd.DataFrame({"Genus":genera, "Relative Abundance (%)": prediction * 100})
+    results = results.sort_values("Relative Abundance (%), ascending=False)
+    st.dataframe(results)
