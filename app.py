@@ -22,7 +22,7 @@ for feature in features:
 
 if st.button("Click to Predict Bacterial Abundance"):
     sample = pd.DataFrame([values], columns=features)
-    prediction = pd.DataFrame([values], columns=features)
+    prediction = prediction = model.predict(sample)[0]
     results = pd.DataFrame({"Genus":genera, "Relative Abundance (%)": prediction * 100})
     results = results.sort_values("Relative Abundance (%)", ascending=False)
     st.dataframe(results)
