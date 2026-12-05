@@ -34,7 +34,13 @@ if st.button("Click to Predict Bacterial Abundance"):
     results = results.sort_values("Relative Abundance (%)", ascending=False)
     st.dataframe(results)
     st.header("Predicted Bacterial Composition Graphs")
-    fig = px.bar(results, x="Genus", y="Relative Abundance (%)", color="Genus")
+        results["Description"] = results["Genus"].map(getDescription)
+    fig = px.bar(
+        results,
+        x="Genus",
+        y="Relative Abundance (%)",
+        color="Genus",
+        hover_data={"Description": True})
     st.plotly_chart(fig)
 
 ## Downloadable files
@@ -78,8 +84,13 @@ if st.button("Compare Scenarios"):
         "Scenario A": model.predict(sampleA)[0] * 100,
         "Scenario B": model.predict(sampleB)[0] * 100 })
     st.dataframe(comparison)
-    results["Description"] = results["Genus"].map(getDescription)
-    fig = px.bar(results, x="Genus", y="Relative Abundance (%)", color="Genus", hover_data={"Description": True})
+        comparison["Description"] = comparison["Genus"].map(getDescription)
+    fig = px.bar(
+        comparison,
+        x="Genus",
+        y=["Scenario A", "Scenario B"],
+        barmode="group",
+        hover_data={"Description": True})
     st.plotly_chart(fig)
 
 ## WIKIPEDIA retrieval add on :) cuz it is fun 
