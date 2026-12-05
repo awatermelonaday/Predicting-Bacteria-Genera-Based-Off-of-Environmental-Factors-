@@ -16,6 +16,8 @@ model = modelData["model"] # definitions
 features = modelData["features"]
 genera = modelData["genera"]
 ranges = modelData["ranges"]
+importance = modelData["importance"]
+
 st.header("Environmental Factors/Predictors")
 values = []
 for feature in features:
@@ -31,3 +33,11 @@ if st.button("Click to Predict Bacterial Abundance"):
     st.header("Predicted Bacterial Composition Graphs")
     fig = px.bar(results, x="Genus", y="Relative Abundance (%)", color="Genus")
     st.plotly_chart(fig)
+
+## Downloadable files
+    st.download_button("Download Predictions", results.to_csv(index=False), "bacterial_predictions.csv", mime="text/csv")
+## Explanation section
+st.header("Importance of the Environmental Factors")
+st.bar_chart(importance)
+st.write("This graph shows the overall importance of each environtal variable in the prediction model from the inputted values")
+    
