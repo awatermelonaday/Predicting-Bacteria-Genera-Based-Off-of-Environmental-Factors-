@@ -3,6 +3,7 @@ st.title("Predicting Bacteria Genera Based Off of Environmental Factors") # chos
 import pandas as pd
 import numpy as np
 import joblib
+import plotly.express as px
 modelData = joblib.load("microbial_model.pkl")
 st.success("File has been loaded successfully.")
 
@@ -27,9 +28,6 @@ if st.button("Click to Predict Bacterial Abundance"):
     results = pd.DataFrame({"Genus": genera, "Relative Abundance (%)": prediction * 100})
     results = results.sort_values("Relative Abundance (%)", ascending=False)
     st.dataframe(results)
-
-## Interactive Graphs Section
-import plotly.express as px
-st.header("Predicted Bacterial Composition Graphs")
-fig = px.bar(results, x="Genus", y="Relative Abundance (%)", color="Genus")
-st.plotly_chart(fig)
+    st.header("Predicted Bacterial Composition Graphs")
+    fig = px.bar(results, x="Genus", y="Relative Abundance (%)", color="Genus")
+    st.plotly_chart(fig)
