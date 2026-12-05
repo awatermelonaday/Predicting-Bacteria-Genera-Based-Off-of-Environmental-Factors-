@@ -8,11 +8,6 @@ import joblib
 import plotly.express as px
 modelData = joblib.load("microbial_model.pkl")
 st.success("File has been loaded successfully.")
-
-# st.write(type(modelData).__name__)
-# if isinstance(modelData, dict):
-#  st.write(list(modelData.keys()))
-st.divider()
 ## Interactive Buttons Section
 model = modelData["model"] # definitions
 features = modelData["features"]
