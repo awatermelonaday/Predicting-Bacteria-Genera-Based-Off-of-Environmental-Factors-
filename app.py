@@ -42,7 +42,7 @@ if st.button("Click to Predict Bacterial Abundance"):
     st.plotly_chart(fig)
 st.divider()
 ## Downloadable files
-    st.download_button("Download Predictions", results.to_csv(index=False), "bacterial_predictions.csv", mime="text/csv")
+st.download_button("Download Predictions", results.to_csv(index=False), "bacterial_predictions.csv", mime="text/csv")
 st.divider()
 ## Explanation section
 st.header("Importance of the Environmental Factors")
