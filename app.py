@@ -32,13 +32,11 @@ if st.button("Click to Predict Bacterial Abundance"):
     results = results.sort_values("Relative Abundance (%)", ascending=False)
     st.dataframe(results)
     st.header("Predicted Bacterial Composition Graphs")
-    results["Description"] = results["Genus"].map(getDescription)
     fig = px.bar(
         results,
         x="Genus",
         y="Relative Abundance (%)",
-        color="Genus",
-        hover_data={"Description": True})
+        color="Genus")
     st.plotly_chart(fig)
 
 ## Downloadable files
@@ -86,8 +84,7 @@ if st.button("Compare Scenarios"):
         comparison,
         x="Genus",
         y=["Scenario A", "Scenario B"],
-        barmode="group",
-        hover_data={"Description": True})
+        barmode="group")
     st.plotly_chart(fig)
 
 # Public Dataset Credits
