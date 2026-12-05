@@ -6,9 +6,11 @@ st.set_page_config(page_title="Predicting Bacteria Genera Based Off of Environme
 st.markdown("""
 <style>
 
+@import url('https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&display=swap');
+
 html, body, .stApp, p, label, button, input, textarea,
 [data-testid="stMarkdownContainer"] {
-    font-family: "Comic Sans MS", "Comic Sans", cursive !important;
+    font-family: "Comic Sans MS", "Comic Neue", "Chalkboard SE", sans-serif !important;
 }
 
 h1, h2, h3, h4, h5, h6,
