@@ -28,7 +28,7 @@ Colors = [
 ]
 
 modelData = joblib.load("microbial_model.pkl")
-st.success("File has been loaded successfully.")
+st.success("Welcome!")
 
 ## Interactive Buttons Section
 model = modelData["model"]
