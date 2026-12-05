@@ -1,5 +1,26 @@
 import streamlit as st
+
 st.set_page_config(page_title="Predicting Bacteria Genera Based Off of Environmental Factors",page_icon="🦠🧬",layout="wide")
+
+# Website Font and Styling
+st.markdown("""
+<style>
+
+html, body, .stApp, p, label, button, input, textarea,
+[data-testid="stMarkdownContainer"] {
+    font-family: "Comic Sans MS", "Comic Sans", cursive !important;
+}
+
+h1, h2, h3, h4, h5, h6,
+h1 span, h2 span, h3 span {
+    font-family: "Impact", "Arial Black", sans-serif !important;
+    color: #B5D65C !important;
+    letter-spacing: 1px;
+}
+
+</style>
+""", unsafe_allow_html=True)
+
 st.caption("Machine Learning Prototype Project Created Using Samples from a Public Dataset From Thames River,Lake Erie, and Lake Saint Clair in an Effort to Make Bacterial Analysis Easier")
 st.title("Predicting Bacteria Genera Based Off of Environmental Factors")
 
@@ -7,6 +28,7 @@ import pandas as pd
 import numpy as np
 import joblib
 import plotly.express as px
+
 # Graph Color Palette
 Colors = [
     "#A3C94B",
