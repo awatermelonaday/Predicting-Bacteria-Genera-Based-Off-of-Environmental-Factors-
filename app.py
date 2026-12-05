@@ -78,7 +78,7 @@ if st.button("Compare Scenarios"):
         "Scenario A": model.predict(sampleA)[0] * 100,
         "Scenario B": model.predict(sampleB)[0] * 100 })
     st.dataframe(comparison)
-        results["Description"] = results["Genus"].map(getDescription)
+    results["Description"] = results["Genus"].map(getDescription)
     fig = px.bar(results, x="Genus", y="Relative Abundance (%)", color="Genus", hover_data={"Description": True})
     st.plotly_chart(fig)
 
