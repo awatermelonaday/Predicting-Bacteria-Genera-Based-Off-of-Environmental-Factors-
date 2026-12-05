@@ -67,7 +67,7 @@ for feature in features:
     scenarioA.append(col1.number_input(
         feature, minimum, maximum, median,
         key=f"A_{feature}"))
-     scenarioB.append(col2.number_input(
+    scenarioB.append(col2.number_input(
         feature, minimum, maximum, median,
         key=f"B_{feature}"))
 if st.button("Compare Scenarios"):
