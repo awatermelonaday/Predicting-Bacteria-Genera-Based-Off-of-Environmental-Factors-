@@ -82,7 +82,6 @@ if st.button("Compare Scenarios"):
         "Scenario A": model.predict(sampleA)[0] * 100,
         "Scenario B": model.predict(sampleB)[0] * 100 })
     st.dataframe(comparison)
-    comparison["Description"] = comparison["Genus"].map(getDescription)
     fig = px.bar(
         comparison,
         x="Genus",
