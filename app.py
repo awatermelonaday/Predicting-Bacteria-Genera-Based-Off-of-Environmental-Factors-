@@ -42,5 +42,28 @@ st.header("Importance of the Environmental Factors")
 st.bar_chart(importance)
 st.write("This graph shows the overall importance of each environtal variable in the prediction model from the inputted values")
     
+# Model Performance Section
+st.header("Model Performance Scores")
+col1, col2, col3 = st.columns(3)
+col1.metric("Random Test R²", "0.761")
+col2.metric("Geographic MAE", "3.153 pp")
+col3.metric("Dataset Samples", "317")
+st.write("Model: Multi-output Random Forest")
+st.write("Number of predicted genera:", len(genera))
+st.write("Number of environmental predictors:", len(features))
+st.warning("Like mentioned before, this model may perform significantly worse in unfamiliar locations")
 
 ## OTHER
+
+# Public Dataset Credits
+st.header("Aknowledgement of the Public Dataset Used")
+st.write("""The environmental dataset was obtained through the Great Lakes
+Atlas for Multi-omics Research (GLAMR)
+The original dataset was collected by Crevecoeur et al. (2023)
+and includes water samples from the Thames River,
+Lake St. Clair, and Lake Erie sites. Note: This also would mean that the accuracy of this prototype is most accurate when predicting conditions similar to those of Thames River, Lake Erie, and. Lake St. Clair.
+Taxonomic data was obtained through the NCBI SRA Taxonomy Analysis Tool under Project code PRJNA877648.""")
+
+st.markdown("[GLAMR Database](https://glamr.earth.lsa.umich.edu/)")
+st.markdown("[Original Research Publication](https://doi.org/10.3389/fmicb.2023.1073753)")
+st.markdown("[NCBI BioProject](https://www.ncbi.nlm.nih.gov/bioproject/PRJNA877648)")
