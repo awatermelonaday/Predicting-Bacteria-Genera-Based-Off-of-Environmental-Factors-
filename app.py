@@ -1,4 +1,6 @@
 import streamlit as st
+st.set_page_config(page_title="Predicting Bacteria Genera Based Off of Environmental Factors",page_icon="🦠🧬",layout="wide")
+st.caption("Machine Learning Prototype Project Created Using Samples from a Public Dataset From Thames River,Lake Erie, and Lake Saint Clair in an Effort to Make Bacterial Analysis Easier")
 st.title("Predicting Bacteria Genera Based Off of Environmental Factors") # chosen title
 import pandas as pd
 import numpy as np
@@ -10,14 +12,14 @@ st.success("File has been loaded successfully.")
 # st.write(type(modelData).__name__)
 # if isinstance(modelData, dict):
 #  st.write(list(modelData.keys()))
-
+st.divider()
 ## Interactive Buttons Section
 model = modelData["model"] # definitions
 features = modelData["features"]
 genera = modelData["genera"]
 ranges = modelData["ranges"]
 importance = modelData["importance"]
-
+st.divider()
 st.header("Environmental Factors/Predictors")
 values = []
 for feature in features:
@@ -38,14 +40,15 @@ if st.button("Click to Predict Bacterial Abundance"):
         y="Relative Abundance (%)",
         color="Genus")
     st.plotly_chart(fig)
-
+st.divider()
 ## Downloadable files
     st.download_button("Download Predictions", results.to_csv(index=False), "bacterial_predictions.csv", mime="text/csv")
+st.divider()
 ## Explanation section
 st.header("Importance of the Environmental Factors")
 st.bar_chart(importance)
 st.write("This graph shows the overall importance of each environtal variable in the prediction model from the inputted values")
-    
+st.divider()
 # Model Performance Section
 st.header("Model Performance Scores")
 col1, col2, col3 = st.columns(3)
@@ -56,7 +59,7 @@ st.write("Model: Multi-output Random Forest")
 st.write("Number of predicted genera:", len(genera))
 st.write("Number of environmental predictors:", len(features))
 st.warning("Like mentioned before, this model may perform significantly worse in unfamiliar locations")
-
+st.divider()
 ## Comparison Feature
 st.header("Environmental Scenario Comparison")
 col1, col2 = st.columns(2)
@@ -86,7 +89,7 @@ if st.button("Compare Scenarios"):
         y=["Scenario A", "Scenario B"],
         barmode="group")
     st.plotly_chart(fig)
-
+st.divider()
 # Public Dataset Credits
 st.header("Aknowledgement of the Public Dataset Used")
 st.write("""The environmental dataset was obtained through the Great Lakes
