@@ -70,7 +70,7 @@ def environmentalInput(feature, prefix):
         )
         return minimum
 
-    step = min(0.000001, (maximum - minimum) / 1000)
+    step = 0.001
 
     left.slider(
         feature,
@@ -78,7 +78,7 @@ def environmentalInput(feature, prefix):
         max_value=maximum,
         step=step,
         key=sliderKey,
-        format="%.6f",
+        format="%.3f",
         label_visibility="collapsed",
         on_change=syncInputs,
         args=(sliderKey, numberKey)
@@ -89,7 +89,7 @@ def environmentalInput(feature, prefix):
         min_value=minimum,
         max_value=maximum,
         step=step,
-        format="%.6f",
+        format="%.3f",
         key=numberKey,
         label_visibility="collapsed",
         on_change=syncInputs,
