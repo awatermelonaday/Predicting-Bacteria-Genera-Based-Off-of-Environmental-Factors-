@@ -1,6 +1,4 @@
 import streamlit as st
-import requests
-import textwrap
 st.title("Predicting Bacteria Genera Based Off of Environmental Factors") # chosen title
 import pandas as pd
 import numpy as np
@@ -92,30 +90,6 @@ if st.button("Compare Scenarios"):
         barmode="group",
         hover_data={"Description": True})
     st.plotly_chart(fig)
-
-## WIKIPEDIA retrieval add on :) cuz it is fun 
-@st.cache_data(ttl=86400)
-def getDescription(genus):
-    try:
-        response = requests.get(
-            "https://en.wikipedia.org/w/api.php",
-            params={
-                "action": "query",
-                "prop": "extracts",
-                "exintro": True,
-                "explaintext": True,
-                "exsentences": 1,
-                "titles": genus,
-                "redirects": 1,
-                "format": "json"},
-            headers={"User-Agent": "MicrobialAbundancePredictor/1.0"},
-            timeout=5)
-        pages = response.json()["query"]["pages"]
-        description = next(iter(pages.values())).get(
-            "extract", "Description unavailable.")
-        return "<br>".join(textwrap.wrap(description, width=45))
-    except Exception:
-        return "Description unavailable."
 
 # Public Dataset Credits
 st.header("Aknowledgement of the Public Dataset Used")
