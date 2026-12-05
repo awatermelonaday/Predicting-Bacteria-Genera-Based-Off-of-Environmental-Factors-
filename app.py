@@ -21,8 +21,9 @@ importance = modelData["importance"]
 st.header("Environmental Factors/Predictors")
 values = []
 for feature in features:
-    value = st.number_input(feature, value=float(ranges.loc["median", feature]))
+    value = st.number_input(feature, min_value=float(ranges.loc["min", feature]), max_value=float(ranges.loc["max", feature]), value=float(ranges.loc["median", feature]))
     values.append(value)
+st.info("Allowed inputs are restricted to range from the dataset to maximize accuracy as in this prototype predictions from different ecosystems may be innacurate")
 
 if st.button("Click to Predict Bacterial Abundance"):
     sample = pd.DataFrame([values], columns=features)
@@ -41,3 +42,5 @@ st.header("Importance of the Environmental Factors")
 st.bar_chart(importance)
 st.write("This graph shows the overall importance of each environtal variable in the prediction model from the inputted values")
     
+
+## OTHER
