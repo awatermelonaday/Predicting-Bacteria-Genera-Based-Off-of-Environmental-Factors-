@@ -10,6 +10,7 @@ st.success("File has been loaded successfully.")
 # if isinstance(modelData, dict):
 #  st.write(list(modelData.keys()))
 
+## Interactive Buttons Section
 model = modelData["model"] # definitions
 features = modelData["features"]
 genera = modelData["genera"]
@@ -26,3 +27,9 @@ if st.button("Click to Predict Bacterial Abundance"):
     results = pd.DataFrame({"Genus":genera, "Relative Abundance (%)": prediction * 100})
     results = results.sort_values("Relative Abundance (%)", ascending=False)
     st.dataframe(results)
+
+## Interactive Graphs Section
+import plotly.express as px
+    st.header("Predicted Bacterial Composition")
+    fig = px.bar(results,x="Genus",y="Relative Abundance (%)",color="Genus")
+dcst.plotly_chart(fig)
