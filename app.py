@@ -61,8 +61,10 @@ st.write("""The environmental dataset was obtained through the Great Lakes
 Atlas for Multi-omics Research (GLAMR)
 The original dataset was collected by Crevecoeur et al. (2023)
 and includes water samples from the Thames River,
-Lake St. Clair, and Lake Erie sites. Note: This also would mean that the accuracy of this prototype is most accurate when predicting conditions similar to those of Thames River, Lake Erie, and. Lake St. Clair.
+Lake St. Clair, and Lake Erie sites. 
 Taxonomic data was obtained through the NCBI SRA Taxonomy Analysis Tool under Project code PRJNA877648.""")
+
+st.write("Note: This also would mean that the accuracy of this prototype is most accurate when predicting conditions similar to those of Thames River, Lake Erie, and. Lake St. Clair.")
 
 st.markdown("[GLAMR Database](https://glamr.earth.lsa.umich.edu/)")
 st.markdown("[Original Research Publication](https://doi.org/10.3389/fmicb.2023.1073753)")
