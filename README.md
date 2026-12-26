@@ -66,3 +66,6 @@ This project will result in an app that will allow people to enter in sampled en
 - I felt like I was doing a goose chase today because almost everything that could have gone wrong went wrong
 - I tried 3-4(?) different downloading methods and finally the fourth one works
 - glad I learned from the experience though and it felt so satisfying when it finally worked out!
+
+## 12/24/26
+## 12/25/26
